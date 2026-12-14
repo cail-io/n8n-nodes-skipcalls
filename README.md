@@ -31,7 +31,7 @@ Self-hosted n8n: **Settings → Community nodes → Install**, enter `n8n-nodes-
 | Estimate Ready | SkipCalls calculated an estimate for a job: total, line items, drafted reply |
 | Estimate Sent | An estimate went out to the customer by text or email |
 
-Pick an agent to listen to one receptionist only, or leave it empty for all. n8n registers the webhook when you activate the workflow and removes it when you deactivate it. Active triggers also appear in SkipCalls under **Integrations → n8n**, where you can pause them or change the agent.
+Under **Additional Options**, pick an agent to listen to one receptionist only, or leave it out for all. n8n registers the webhook when you activate the workflow and removes it when you deactivate it. Active triggers also appear in SkipCalls under **Integrations → n8n**, where you can pause them or change the agent.
 
 ## SkipCalls node
 
