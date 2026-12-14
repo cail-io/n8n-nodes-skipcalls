@@ -18,7 +18,8 @@ const EVENTS = [
 	{
 		name: 'Estimate Ready',
 		value: 'ESTIMATE_READY',
-		description: 'SkipCalls calculated an estimate for a job, with total, line items and the drafted reply',
+		description:
+			'SkipCalls calculated an estimate for a job, with total, line items and the drafted reply',
 	},
 	{
 		name: 'Estimate Sent',
@@ -43,7 +44,8 @@ const EVENTS = [
 	{
 		name: 'Job Status Changed',
 		value: 'JOB_STATUS_CHANGED',
-		description: 'A job was done, not needed, waiting on the customer, snoozed, back in Needs you, or expired',
+		description:
+			'A job was done, not needed, waiting on the customer, snoozed, back in Needs you, or expired',
 	},
 	{
 		name: 'Outbound Call Completed',
@@ -86,13 +88,22 @@ export class SkipCallsTrigger implements INodeType {
 				default: 'INCOMING_CALL_COMPLETED',
 			},
 			{
-				displayName: 'Agent Name or ID',
-				name: 'agentId',
-				type: 'options',
-				typeOptions: { loadOptionsMethod: 'getAgents' },
-				default: '',
-				description:
-					'Only fire for this agent. Leave empty for all agents. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+				displayName: 'Additional Options',
+				name: 'additionalOptions',
+				type: 'collection',
+				placeholder: 'Add Option',
+				default: {},
+				options: [
+					{
+						displayName: 'Agent Name or ID',
+						name: 'agentId',
+						type: 'options',
+						typeOptions: { loadOptionsMethod: 'getAgents' },
+						default: '',
+						description:
+							'Only fire for this agent. Leave empty for all agents. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+					},
+				],
 			},
 		],
 	};
@@ -111,7 +122,10 @@ export class SkipCallsTrigger implements INodeType {
 					targetUrl: this.getNodeWebhookUrl('default'),
 					event: this.getNodeParameter('event') as string,
 				};
-				const agentId = this.getNodeParameter('agentId', '') as string;
+				const options = this.getNodeParameter('additionalOptions', {}) as IDataObject;
+				// 0.2.0 stored agentId at the top level; keep honoring it for saved workflows.
+				const agentId =
+					(options.agentId as string) || (this.getNodeParameter('agentId', '') as string);
 				if (agentId) body.agentId = agentId;
 
 				const response = await skipCallsRequest.call(this, 'POST', '/zapier/hooks/subscribe', body);
