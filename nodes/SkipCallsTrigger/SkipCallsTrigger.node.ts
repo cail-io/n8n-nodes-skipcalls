@@ -88,6 +88,14 @@ export class SkipCallsTrigger implements INodeType {
 				default: 'INCOMING_CALL_COMPLETED',
 			},
 			{
+				// 0.2.0 stored the agent filter here. Declared (hidden) so n8n keeps the saved
+				// value when it loads the workflow; undeclared parameters are stripped.
+				displayName: 'Agent ID (Legacy)',
+				name: 'agentId',
+				type: 'hidden',
+				default: '',
+			},
+			{
 				displayName: 'Additional Options',
 				name: 'additionalOptions',
 				type: 'collection',
