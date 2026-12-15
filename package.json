@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-skipcalls",
-	"version": "0.2.1",
+	"version": "0.2.2",
 	"description": "n8n nodes for SkipCalls, the AI phone receptionist: trigger workflows on calls, texts and bookings, schedule AI outbound calls, and reply to SMS.",
 	"license": "MIT",
 	"homepage": "https://skipcalls.com",
@@ -30,7 +30,8 @@
 		"prepublishOnly": "n8n-node prerelease"
 	},
 	"files": [
-		"dist"
+		"dist",
+		"!dist/tsconfig.tsbuildinfo"
 	],
 	"publishConfig": {
 		"access": "public",

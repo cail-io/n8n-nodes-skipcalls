@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2
+
+- SkipCalls Trigger: Follow-up Task Created is back in the event list, marked deprecated, so workflows saved with it keep a valid value. It never fires and new subscriptions are refused; use Job Created instead.
+- The npm package no longer includes the TypeScript build cache.
+
 ## 0.2.1
 
 - SkipCalls Trigger: the agent filter moved into Additional Options, per n8n community node guidelines. Workflows saved with 0.2.0 keep their agent filter.

@@ -27,6 +27,13 @@ const EVENTS = [
 		description: 'An estimate went out to the customer by text or email, with the message as sent',
 	},
 	{
+		// Offered since 0.1.0. Kept so workflows saved with it still show a valid value.
+		name: 'Follow-up Task Created (Deprecated)',
+		value: 'TASK_CREATED',
+		description:
+			'Deprecated: SkipCalls no longer creates follow-up tasks, so this never fires. Use Job Created instead.',
+	},
+	{
 		name: 'Incoming Call Completed',
 		value: 'INCOMING_CALL_COMPLETED',
 		description: 'Your AI receptionist finished a call, with summary and collected data',
